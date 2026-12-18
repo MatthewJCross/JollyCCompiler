@@ -175,14 +175,19 @@ namespace JollyCCompiler.Compiler.CodeGen.MOS6502.Core
             Capture(2, $"ORA #${value:X2}", () => _assembler.OraImmediate(value));
         }
 
+        public void OraAbsolute(ushort address)
+        {
+            Capture(3, $"ORA ${address:X4}", () => _assembler.OraAbsolute(address));
+        }
+
+        public void OraZeroPage(byte address)
+        {
+            Capture(2, $"ORA ${address:X2}", () => _assembler.OraZeroPage(address));
+        }
+
         public void EorImmediate(byte value)
         {
             Capture(2, $"EOR #${value:X2}", () => _assembler.EorImmediate(value));
-        }
-
-        public void CmpAbsolute(ushort address)
-        {
-            Capture(3, $"CMP ${address:X4}", () => _assembler.CmpAbsolute(address));
         }
 
         public void CmpImmediate(byte value)
